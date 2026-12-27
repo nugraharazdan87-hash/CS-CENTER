@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login CS-CENTER</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #101827, #243b55);
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 390px;
+      padding: 32px;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 15px 45px #0005;
+    }
+
+    h1 {
+      margin: 0;
+      text-align: center;
+      color: #172b4d;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 28px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 7px;
+      font-weight: bold;
+      color: #334155;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 9px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    #pesan {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 14px;
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h1>CS-CENTER</h1>
+    <p class="subtitle">Login Administrator & Customer Service</p>
+
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" required
+             placeholder="Masukkan email">
+
+      <label for="password">Password</label>
+      <input id="password" type="password" required
+             placeholder="Masukkan password">
+
+      <button id="loginButton" type="submit">MASUK</button>
+      <div id="pesan"></div>
+    </form>
+  </div>
+
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import {
+      signInWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+    import {
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const form = document.getElementById("loginForm");
+    const pesan = document.getElementById("pesan");
+    const tombol = document.getElementById("loginButton");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      pesan.textContent = "Sedang memeriksa akun...";
+      tombol.disabled = true;
+
+      try {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+
+        const hasil = await signInWithEmailAndPassword(
+          auth, email, password
+        );
+
+        const user = hasil.user;
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          await signOut(auth);
+          throw new Error("Akun belum memiliki hak akses.");
+        }
+
+        const data = userSnap.data();
+
+        if (data.active !== true ||
+            !["admin", "cs"].includes(data.role)) {
+          await signOut(auth);
+          throw new Error("Akun tidak aktif atau tidak memiliki izin.");
+        }
+
+        window.location.href = "index.html";
+
+      } catch (error) {
+        pesan.textContent =
+          error.code === "auth/invalid-credential"
+            ? "Email atau password salah."
+            : error.message;
+
+        tombol.disabled = false;
+      }
+    });
+  </script>
+
+</body>
+</html>
