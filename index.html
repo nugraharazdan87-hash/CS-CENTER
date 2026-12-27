@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS-CENTER | Customer Service</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6f8;color:#172b35}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#102d2b;color:white;padding:24px 16px}
+.brand{font-size:23px;font-weight:800;margin-bottom:35px}
+.brand span{color:#38d9a9}
+.menu-title{font-size:11px;color:#91aaa4;margin:22px 10px 10px}
+.menu a{display:block;text-decoration:none;color:#c6d8d3;padding:13px 12px;border-radius:9px;margin:5px 0;font-size:14px}
+.menu a.active,.menu a:hover{background:#20504a;color:white}
+.main{flex:1;min-width:0}
+.topbar{height:70px;background:white;border-bottom:1px solid #e4ebea;display:flex;align-items:center;justify-content:space-between;padding:0 25px}
+.topbar h3{font-size:18px}
+.profile{font-size:13px;color:#52666a}
+.content{padding:25px}
+.welcome{margin-bottom:24px}
+.welcome h2{font-size:25px;margin-bottom:7px}
+.welcome p{color:#74848a;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:23px}
+.stat,.panel{background:white;border:1px solid #e8eeee;border-radius:13px;padding:19px}
+.stat small{color:#7b8a8d}
+.stat h2{font-size:27px;margin-top:12px;color:#167a60}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.panel h3{font-size:16px;margin-bottom:17px}
+.account{border:1px solid #e7eeee;border-radius:10px;padding:14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.account strong{font-size:14px}
+.account small{display:block;color:#839094;margin-top:5px}
+.status{font-size:11px;background:#fff3d9;color:#a56b13;padding:6px 9px;border-radius:20px}
+.status.off{background:#edf0f1;color:#69777b}
+.empty{text-align:center;padding:28px;color:#94a1a4;font-size:13px}
+.quick{display:flex;gap:9px;flex-wrap:wrap}
+.quick button{background:#e5f6ef;color:#167a60;border:0;border-radius:8px;padding:11px 13px;cursor:pointer}
+.bottom{font-size:12px;color:#9aa7aa;margin-top:25px;text-align:center}
+@media(max-width:850px){
+.sidebar{width:190px}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.app{display:block}
+.sidebar{width:100%;padding:15px}
+.brand{margin-bottom:12px}
+.menu{display:flex;overflow-x:auto;gap:5px}
+.menu-title{display:none}
+.menu a{white-space:nowrap;padding:10px;font-size:12px}
+.topbar{height:55px;padding:0 14px}
+.content{padding:15px}
+.welcome h2{font-size:21px}
+.panels{grid-template-columns:1fr}
+.stat{padding:14px}
+.stat h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+ <div class="brand">CS-<span>CENTER</span></div>
+ <div class="menu-title">MENU UTAMA</div>
+ <nav class="menu">
+  <a href="#" class="active">▦ Dashboard</a>
+  <a href="#whatsapp">◉ WhatsApp</a>
+  <a href="#pelanggan">♙ Pelanggan</a>
+  <a href="#balasan">✉ Balasan Cepat</a>
+  <a href="#penilaian">★ Penilaian CS</a>
+  <a href="#laporan">▤ Laporan</a>
+ </nav>
+ <div class="menu-title">PENGATURAN</div>
+ <nav class="menu">
+  <a href="#akun">⚙ Pengaturan Akun</a>
+ </nav>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <h3>Dashboard</h3>
+  <div class="profile">Administrator ▾</div>
+ </header>
+
+ <section class="content">
+  <div class="welcome">
+   <h2>Selamat Datang di CS-CENTER 👋</h2>
+   <p>Pusat kendali layanan pelanggan dan monitoring pekerjaan CS.</p>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><small>Total WhatsApp</small><h2>2</h2></div>
+   <div class="stat"><small>CS Aktif</small><h2>0</h2></div>
+   <div class="stat"><small>Chat Masuk</small><h2>0</h2></div>
+   <div class="stat"><small>Chat Selesai</small><h2>0</h2></div>
+  </div>
+
+  <div class="panels">
+   <div class="panel" id="whatsapp">
+    <h3>▣ Koneksi WhatsApp</h3>
+    <div class="account">
+     <div><strong>WhatsApp Utama 01</strong><small>Nomor pertama</small></div>
+     <span class="status off">Belum terhubung</span>
+    </div>
+    <div class="account">
+     <div><strong>WhatsApp Utama 02</strong><small>Nomor kedua</small></div>
+     <span class="status off">Belum terhubung</span>
+    </div>
+    <div class="empty">Koneksi QR akan diaktifkan melalui server.</div>
+   </div>
+
+   <div class="panel">
+    <h3>◉ Aktivitas CS</h3>
+    <div class="empty">Belum ada aktivitas CS.</div>
+   </div>
+
+   <div class="panel" id="balasan">
+    <h3>✉ Balasan Cepat</h3>
+    <div class="quick">
+     <button>Salam Pembuka</button>
+     <button>Cek Transaksi</button>
+     <button>Informasi Harga</button>
+     <button>Terima Kasih</button>
+    </div>
+   </div>
+
+   <div class="panel" id="penilaian">
+    <h3>★ Penilaian Kinerja CS</h3>
+    <div class="empty">Belum ada data penilaian.</div>
+   </div>
+
+   <div class="panel" id="pelanggan">
+    <h3>♙ Pelanggan Terbaru</h3>
+    <div class="empty">Belum ada pelanggan.</div>
+   </div>
+
+   <div class="panel" id="laporan">
+    <h3>▤ Laporan Pekerjaan</h3>
+    <div class="empty">Laporan akan ditampilkan di sini.</div>
+   </div>
+  </div>
+
+  <div class="bottom">CS-CENTER © 2026 | Customer Service Management System</div>
+ </section>
+</main>
+</div>
+</body>
+</html>
